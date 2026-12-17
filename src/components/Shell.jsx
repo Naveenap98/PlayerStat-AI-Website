@@ -30,7 +30,7 @@ export function Preloader({ done }) {
   }, [])
   return (
     <motion.div className="preloader" exit={{ clipPath: 'inset(0 0 100% 0)' }} initial={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}>
-      <motion.img src="/img/logo-white.png" alt="PlayerStat AI" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} />
+      <motion.img src={`${import.meta.env.BASE_URL}img/logo-white.png`} alt="PlayerStat AI" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} />
       <div className="count">{String(n).padStart(2, '0')}<span className="blue">%</span></div>
       <div className="bar" style={{ width: n + '%' }} />
     </motion.div>
@@ -67,7 +67,7 @@ export function Nav() {
   return (
     <>
       <header className={`nav ${hide && !open ? 'hide' : ''} ${open ? 'menu-open' : ''}`}>
-        <Link to="/" className="brand" aria-label="PlayerStat AI home" style={{ position: 'relative', zIndex: 101 }}><img src="/img/logo-white.png" alt="PlayerStat AI" /></Link>
+        <Link to="/" className="brand" aria-label="PlayerStat AI home" style={{ position: 'relative', zIndex: 101 }}><img src={`${import.meta.env.BASE_URL}img/logo-white.png`} alt="PlayerStat AI" /></Link>
         <div className="nav-right" style={{ position: 'relative', zIndex: 101 }}>
           <Link to="/contact" className="nav-pill cta" data-hover>Request demo</Link>
           <button className="nav-pill glass menu-btn" style={{ borderRadius: 999 }} onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
@@ -131,7 +131,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div>
-          <img src="/img/logo-white.png" alt="PlayerStat AI" style={{ height: 26, marginBottom: 24 }} />
+          <img src={`${import.meta.env.BASE_URL}img/logo-white.png`} alt="PlayerStat AI" style={{ height: 26, marginBottom: 24 }} />
           <p className="lead" style={{ fontSize: 17 }}>Non-intrusive player tracking with real-time AI insights. Built for every team — not just the elite.</p>
         </div>
         <div><div className="mono mute" style={{ marginBottom: 14 }}>Explore</div>{NAV.map((n) => <Link key={n.to} to={n.to}>{n.label}</Link>)}</div>

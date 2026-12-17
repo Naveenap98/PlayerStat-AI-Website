@@ -1,9 +1,9 @@
 export const NAV = [
-  { to: '/', label: 'Home', img: '/img/volley.jpg', sub: 'The game, measured' },
-  { to: '/technology', label: 'Technology', img: '/img/pods-macro.jpg', sub: 'Pod · Anchor · Base station' },
-  { to: '/platform', label: 'Platform', img: '/img/huddle.jpg', sub: 'Command center for coaches' },
-  { to: '/why', label: 'Why PlayerStat', img: '/img/keeper.jpg', sub: 'Sports tech for everyone' },
-  { to: '/contact', label: 'Contact', img: '/img/team.jpg', sub: 'sales@playerstat.ai' },
+  { to: '/', label: 'Home', img: `${import.meta.env.BASE_URL}img/volley.jpg`, sub: 'The game, measured' },
+  { to: '/technology', label: 'Technology', img: `${import.meta.env.BASE_URL}img/pods-macro.jpg`, sub: 'Pod · Anchor · Base station' },
+  { to: '/platform', label: 'Platform', img: `${import.meta.env.BASE_URL}img/huddle.jpg`, sub: 'Command center for coaches' },
+  { to: '/why', label: 'Why PlayerStat', img: `${import.meta.env.BASE_URL}img/keeper.jpg`, sub: 'Sports tech for everyone' },
+  { to: '/contact', label: 'Contact', img: `${import.meta.env.BASE_URL}img/team.jpg`, sub: 'sales@playerstat.ai' },
 ]
 
 export const PILLARS = [

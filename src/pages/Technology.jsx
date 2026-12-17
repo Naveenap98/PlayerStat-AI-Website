@@ -36,7 +36,7 @@ export default function Technology() {
   return (
     <>
       <section className="tech-hero" ref={hero}>
-        <motion.div className="macro" style={{ y: mx }}><img src="/img/pods-macro.jpg" alt="Player modules" /></motion.div>
+        <motion.div className="macro" style={{ y: mx }}><img src={`${import.meta.env.BASE_URL}img/pods-macro.jpg`} alt="Player modules" /></motion.div>
         <div className="mono eyebrow" style={{ marginBottom: 28, position: 'relative', zIndex: 2 }}>The system — three parts, one pipeline</div>
         <motion.div style={{ y: t1 }}>
           <h1 className="display d-xxl">
@@ -62,7 +62,7 @@ export default function Technology() {
           <Reveal delay={0.2}><div className="glass" style={{ marginTop: 20, padding: 20 }}><div className="hud-row"><span className="mono mute">Live trace · sample</span><span className="pill bad"><i className="dot" />156 bpm</span></div><Pulse bpm={156} color="#ff4d4f" height={60} /></div></Reveal>
         </div>
         <div style={{ gridColumn: '10 / 13' }}>
-          <ParallaxImg src="/img/hand-pod.jpg" focus="50% 40%" style={{ aspectRatio: '3/4', borderRadius: 24 }} tone={false} speed={8} />
+          <ParallaxImg src={`${import.meta.env.BASE_URL}img/hand-pod.jpg`} focus="50% 40%" style={{ aspectRatio: '3/4', borderRadius: 24 }} tone={false} speed={8} />
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function Technology() {
           </div>
         </div>
         <div style={{ gridColumn: '7 / 13' }}>
-          <Reveal><div className="case-panel"><img src="/img/case-full.webp" alt="Base station with player modules" /></div></Reveal>
+          <Reveal><div className="case-panel"><img src={`${import.meta.env.BASE_URL}img/case-full.webp`} alt="Base station with player modules" /></div></Reveal>
         </div>
       </section>
 

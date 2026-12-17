@@ -49,7 +49,7 @@ export default function Why() {
 
       <section className="why-split">
         <div className="why-left">
-          <div className="why-bgimg"><img src="/img/keeper.jpg" alt="" style={{ objectPosition: '50% 30%' }} /></div>
+          <div className="why-bgimg"><img src={`${import.meta.env.BASE_URL}img/keeper.jpg`} alt="" style={{ objectPosition: '50% 30%' }} /></div>
           <div className="why-content">
             <div className="mono eyebrow" style={{ color: 'var(--red)', marginBottom: 24 }}>The challenge</div>
             <Lines className="display d-lg" lines={['What limits', 'performance']} />
@@ -70,12 +70,12 @@ export default function Why() {
       </section>
 
       <section className="versus">
-        <ParallaxImg src="/img/keeper.jpg" className="vs-img" focus="50% 25%" />
+        <ParallaxImg src={`${import.meta.env.BASE_URL}img/keeper.jpg`} className="vs-img" focus="50% 25%" />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div className="mono eyebrow" style={{ marginBottom: 24 }}>06 — Fatigue analysis</div>
           <ScrollWords className="display d-md" text="Analyse workload, movement and performance indicators to spot the signs of fatigue before they cost you the game." />
         </div>
-        <ParallaxImg src="/img/team.jpg" className="vs-img" focus="48% 50%" style={{ marginTop: '12vh' }} />
+        <ParallaxImg src={`${import.meta.env.BASE_URL}img/team.jpg`} className="vs-img" focus="48% 50%" style={{ marginTop: '12vh' }} />
       </section>
 
       <section style={{ padding: '6vh var(--pad) 18vh', textAlign: 'center' }}>

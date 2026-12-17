@@ -19,7 +19,7 @@ function Hero({ ready }) {
   const d = 0.2
   return (
     <section className="hero" ref={ref} onMouseMove={onMove}>
-      <motion.div className="hero-bg" style={{ y: ty }}><motion.img src="/img/match.jpg" alt="" style={{ scale }} /></motion.div>
+      <motion.div className="hero-bg" style={{ y: ty }}><motion.img src={`${import.meta.env.BASE_URL}img/match.jpg`} alt="" style={{ scale }} /></motion.div>
       <div className="hero-shade" />
 
       <motion.div className="hero-hud glass" style={{ x: hx1, y: hy1, opacity: op }} initial={{ opacity: 0, y: 40 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.1, duration: 1.2 }}>
@@ -64,7 +64,7 @@ function Manifesto() {
       <div className="mono eyebrow" style={{ marginBottom: 40 }}>01 — Our belief</div>
       <div className="manifesto-grid">
         <ScrollWords className="display" text="Sports tech should be accessible to everyone, not just elite athletes." />
-        <ParallaxImg src="/img/volley.jpg" className="manifesto-img" focus="50% 30%" speed={10} />
+        <ParallaxImg src={`${import.meta.env.BASE_URL}img/volley.jpg`} className="manifesto-img" focus="50% 30%" speed={10} />
       </div>
     </section>
   )
@@ -125,7 +125,7 @@ function PodSection() {
         </div>
         <div className="pod-stage" onMouseMove={move} onMouseLeave={reset}>
           <motion.div className="pod-card" style={{ rotateX: rx, rotateY: ry }} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>
-            <img src="/img/pod-front.jpg" alt="PlayerStat player module" />
+            <img src={`${import.meta.env.BASE_URL}img/pod-front.jpg`} alt="PlayerStat player module" />
             <div className="pod-tag glass" style={{ left: 20, top: 20 }}><div className="mono mute" style={{ fontSize: 9 }}>Signal</div><div className="mono" style={{ color: 'var(--lime)' }}>● Locked</div></div>
             <div className="pod-tag glass" style={{ right: 20, bottom: 20 }}><div className="mono mute" style={{ fontSize: 9 }}>Heart rate</div><div className="display" style={{ fontSize: 30 }}>156 bpm</div></div>
           </motion.div>
@@ -174,7 +174,7 @@ function Unlock() {
   const sc = useTransform(scrollYProgress, [0, 0.5, 1], [1.25, 1.05, 1])
   return (
     <section ref={ref} style={{ height: '110vh', overflow: 'hidden', display: 'grid', alignItems: 'center' }}>
-      <motion.img src="/img/tackle.jpg" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: sc, filter: 'grayscale(0.3) brightness(0.55) contrast(1.1)' }} />
+      <motion.img src={`${import.meta.env.BASE_URL}img/tackle.jpg`} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: sc, filter: 'grayscale(0.3) brightness(0.55) contrast(1.1)' }} />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, var(--ink), transparent 25%, transparent 75%, var(--ink)), linear-gradient(90deg, rgba(30,144,255,0.35), transparent 60%)' }} />
       <div style={{ position: 'relative' }}>
         <motion.div className="display d-xxl" style={{ x: x1, whiteSpace: 'nowrap' }}>You get better</motion.div>
@@ -244,7 +244,7 @@ function CTA() {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
   return (
     <section className="cta-sec" ref={ref}>
-      <motion.div className="cta-bg" style={{ y }}><img src="/img/grass.jpg" alt="" /></motion.div>
+      <motion.div className="cta-bg" style={{ y }}><img src={`${import.meta.env.BASE_URL}img/grass.jpg`} alt="" /></motion.div>
       <div>
         <div className="mono eyebrow" style={{ marginBottom: 32 }}>Ready when you are</div>
         <Lines className="display d-xxl" lines={['Own your', <span className="outline">edge.</span>]} />

@@ -110,7 +110,7 @@ export default function Platform() {
     <>
       <section className="phero" ref={ref} style={{ paddingBottom: '6vh' }}>
         <motion.div style={{ y, position: 'absolute', inset: 0, opacity: 0.28, zIndex: 0 }}>
-          <img src="/img/huddle.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.2)' }} />
+          <img src={`${import.meta.env.BASE_URL}img/huddle.jpg`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.2)' }} />
         </motion.div>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, var(--ink))', zIndex: 1 }} />
         <div style={{ position: 'relative', zIndex: 2 }}>
@@ -141,7 +141,7 @@ export default function Platform() {
       </section>
 
       <section style={{ padding: '4vh var(--pad) 16vh', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 24 }} className="plat-split">
-        <ParallaxImg src="/img/coach-kids.jpg" style={{ aspectRatio: '16/10', borderRadius: 24 }} focus="60% 50%" />
+        <ParallaxImg src={`${import.meta.env.BASE_URL}img/coach-kids.jpg`} style={{ aspectRatio: '16/10', borderRadius: 24 }} focus="60% 50%" />
         <div className="glass" style={{ padding: 36, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <span className="pill info" style={{ alignSelf: 'flex-start' }}>Intuitive</span>
           <div>
