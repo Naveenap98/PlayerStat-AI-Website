@@ -28,11 +28,11 @@ jobs:
       
       - name: Install dependencies
         run: npm install
-        working-directory: ./claude/site
+        working-directory: .
       
       - name: Build
         run: npm run build
-        working-directory: ./claude/site
+        working-directory: .
       
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -40,7 +40,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./claude/site/dist
+          path: ./dist
 
   deploy:
     environment:
