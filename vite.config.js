@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/PlayerStat-AI-website/'
+  base: '/PlayerStat-AI-Website/'
 })

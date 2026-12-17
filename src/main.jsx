@@ -5,7 +5,7 @@ import App from './App.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter basename="/PlayerStat-AI-website">
+  <BrowserRouter basename="/PlayerStat-AI-Website">
     <App />
   </BrowserRouter>
 )
