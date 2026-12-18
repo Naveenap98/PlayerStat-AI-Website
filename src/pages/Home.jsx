@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
-import { Lines, Reveal, ParallaxImg, Counter, Magnetic, Marquee, ScrollWords } from '../components/ui.jsx'
+import { Lines, Reveal, ParallaxImg, Counter, Magnetic, ScrollWords } from '../components/ui.jsx'
 import { Pulse, Spark } from '../components/charts.jsx'
 import { PILLARS, ALERTS } from '../data.js'
 
 function Hero({ ready }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1.3])
-  const ty = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
+  const ty = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
   const hy = useTransform(scrollYProgress, [0, 1], ['0%', '-30%'])
   const op = useTransform(scrollYProgress, [0, 0.7], [1, 0])
   const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 })
@@ -39,14 +39,14 @@ function Hero({ ready }) {
 
       <motion.div style={{ y: hy, opacity: op }}>
         <motion.div className="mono eyebrow" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: d }} style={{ marginBottom: 28 }}>Football performance intelligence</motion.div>
-        <h1 className="display d-xxl" aria-label="Data empowers coaches. Decisions define the game.">
-          <Lines lines={['Data empowers']} delay={d} when={ready} />
-          <Lines lines={[<>coaches<span className="blue">.</span></>]} delay={d + 0.12} when={ready} />
-          <Lines lines={[<span className="outline">Decisions define</span>]} delay={d + 0.24} when={ready} />
-          <Lines lines={[<>the game<span className="blue">.</span></>]} delay={d + 0.36} when={ready} />
+        <h1 className="display d-xxl" aria-label="Non-intrusive player tracking with real-time AI insights — on-device, offline, and yours to own.">
+          <Lines lines={['Non-intrusive player tracking']} delay={d} when={ready} />
+          <Lines lines={[<>with real-time <span className="blue">AI insights</span> —</>]} delay={d + 0.12} when={ready} />
+          <Lines lines={[<span className="outline">on-device, offline,</span>]} delay={d + 0.24} when={ready} />
+          <Lines lines={[<>and yours to own<span className="blue">.</span></>]} delay={d + 0.36} when={ready} />
         </h1>
         <div className="hero-meta">
-          <Reveal when={ready} delay={0.9}><p className="lead">Non-intrusive player tracking with real-time AI insights — on-device, offline, and yours to own.</p></Reveal>
+          <Reveal when={ready} delay={0.9}><p className="lead">Data empowers coaches. Decisions define the game.</p></Reveal>
           <Reveal when={ready} delay={1.1}><div className="row gap wrapx" style={{ alignItems: 'center' }}>
             <Magnetic to="/contact">Book a demo</Magnetic>
             <Magnetic to="/technology" className="btn ghost">Explore the system</Magnetic>
@@ -71,31 +71,98 @@ function Manifesto() {
 }
 
 function Pillars() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, [0.04, 0.96], ['0%', '-72%'])
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1])
+  const trackRef = useRef(null)
+  const barRef = useRef(null)
+  const posRef = useRef(0)
+  const lastSetRef = useRef(0)
+  const offsetRef = useRef(0)
+  const touchingRef = useRef(false)
+  const cards = [...PILLARS, ...PILLARS]
+
+  const slide = (dir) => {
+    const el = trackRef.current
+    const card = el?.querySelector('.pillar')
+    const step = (card ? card.offsetWidth : 340) + 18
+    offsetRef.current += dir * step
+  }
+
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    let last = performance.now()
+
+    const step = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const first = el.children[0]
+      const dup = el.children[PILLARS.length]
+      const half = first && dup ? dup.offsetLeft - first.offsetLeft : el.scrollWidth / 2
+      if (half > 0) {
+        if (!touchingRef.current) {
+          if (Math.abs(el.scrollLeft - lastSetRef.current) > 2) {
+            posRef.current = el.scrollLeft
+          }
+          if (!reduced) {
+            posRef.current += 85 * dt
+          }
+          if (Math.abs(offsetRef.current) > 0.5) {
+            const d = offsetRef.current * Math.min(1, dt * 8)
+            posRef.current += d
+            offsetRef.current -= d
+          } else {
+            offsetRef.current = 0
+          }
+          posRef.current = ((posRef.current % half) + half) % half
+          el.scrollLeft = posRef.current
+          lastSetRef.current = el.scrollLeft
+        } else {
+          posRef.current = el.scrollLeft % half
+          lastSetRef.current = el.scrollLeft
+        }
+        if (barRef.current) {
+          const ratio = (posRef.current % half) / half
+          barRef.current.style.transform = `scaleX(${Math.max(0.08, ratio)})`
+        }
+      }
+      raf = requestAnimationFrame(step)
+    }
+
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   return (
-    <section className="hscroll" ref={ref}>
-      <div className="hscroll-sticky">
-        <div className="hscroll-head">
-          <div>
-            <div className="mono eyebrow" style={{ marginBottom: 20 }}>02 — The approach</div>
-            <Lines className="display d-lg" lines={['A smarter,', <>simpler <span className="serif blue" style={{ fontSize: '0.9em' }}>approach</span></>, 'to sports']} />
-          </div>
-          <p className="lead" style={{ maxWidth: 300 }}>Six principles behind every decision we make.</p>
+    <section className="hscroll">
+      <div className="hscroll-head wrapx">
+        <div>
+          <div className="mono eyebrow" style={{ marginBottom: 16 }}>02 — The approach</div>
+          <Lines className="display d-md" lines={['A smarter, simpler', <><span className="serif blue" style={{ fontSize: '0.92em' }}>approach</span> to sports</>]} />
         </div>
-        <motion.div className="hscroll-track" style={{ x }}>
-          {PILLARS.map((p, i) => (
-            <article className="pillar glass" key={p.n} data-hover>
-              <div className="glow" />
-              <div className="no">{p.n}</div>
-              <div><h3>{p.t}</h3><p>{p.p}</p></div>
-            </article>
-          ))}
-        </motion.div>
-        <div className="progress"><motion.i style={{ scaleX: bar }} /></div>
+        <div className="carousel-side">
+          <p className="lead" style={{ maxWidth: 300 }}>Six principles behind every decision we make.</p>
+          <div className="carousel-nav" aria-label="Carousel controls">
+            <button type="button" className="carousel-btn glass" onClick={() => slide(-1)} aria-label="Previous principle">←</button>
+            <button type="button" className="carousel-btn glass" onClick={() => slide(1)} aria-label="Next principle">→</button>
+          </div>
+        </div>
       </div>
+      <div
+        className="hscroll-track"
+        ref={trackRef}
+        onTouchStart={() => { touchingRef.current = true }}
+        onTouchEnd={() => { touchingRef.current = false }}
+      >
+        {cards.map((p, idx) => (
+          <article className="pillar glass" key={`${p.n}-${idx}`} data-hover aria-hidden={idx >= PILLARS.length || undefined}>
+            <div className="glow" />
+            <div className="no">{p.n}</div>
+            <div><h3>{p.t}</h3><p>{p.p}</p></div>
+          </article>
+        ))}
+      </div>
+      <div className="progress"><i ref={barRef} style={{ transform: 'scaleX(0.08)' }} /></div>
     </section>
   )
 }
@@ -169,17 +236,20 @@ function Flow() {
 function Unlock() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const x1 = useTransform(scrollYProgress, [0, 1], ['10%', '-25%'])
-  const x2 = useTransform(scrollYProgress, [0, 1], ['-30%', '8%'])
   const sc = useTransform(scrollYProgress, [0, 0.5, 1], [1.25, 1.05, 1])
   return (
-    <section ref={ref} style={{ height: '110vh', overflow: 'hidden', display: 'grid', alignItems: 'center' }}>
-      <motion.img src={`${import.meta.env.BASE_URL}img/tackle.jpg`} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: sc, filter: 'grayscale(0.3) brightness(0.55) contrast(1.1)' }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, var(--ink), transparent 25%, transparent 75%, var(--ink)), linear-gradient(90deg, rgba(30,144,255,0.35), transparent 60%)' }} />
-      <div style={{ position: 'relative' }}>
-        <motion.div className="display d-xxl" style={{ x: x1, whiteSpace: 'nowrap' }}>You get better</motion.div>
-        <motion.div className="display d-xxl outline" style={{ x: x2, whiteSpace: 'nowrap', marginLeft: '8vw' }}>at optimising.</motion.div>
-        <div className="wrap" style={{ marginTop: 40 }}><div className="serif" style={{ fontSize: 'clamp(36px,5vw,80px)', color: 'var(--blue)' }}>Unlock your game.</div></div>
+    <section ref={ref} className="unlock-sec">
+      <motion.img src={`${import.meta.env.BASE_URL}img/tackle.jpg`} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: sc, filter: 'grayscale(0.3) brightness(0.5) contrast(1.1)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, var(--ink), transparent 25%, transparent 75%, var(--ink)), radial-gradient(70% 60% at 50% 50%, rgba(10,11,14,0.45), transparent)' }} />
+      <div className="wrap" style={{ position: 'relative', textAlign: 'center' }}>
+        <Reveal>
+          <div className="display d-lg" style={{ color: '#8cc4ff' }}>Unlock your game.</div>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <div className="display d-xl" style={{ marginTop: 12 }}>
+            You Get Better <span className="outline">at Optimising.</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -259,7 +329,6 @@ export default function Home({ ready }) {
   return (
     <>
       <Hero ready={ready} />
-      <Marquee items={['Fatigue prediction', 'Injury risk', 'Offline AI', 'Live tracking', 'Substitution insight', 'Own it']} />
       <Manifesto />
       <Pillars />
       <PodSection />

@@ -3,7 +3,7 @@ export const NAV = [
   { to: '/technology', label: 'Technology', img: `${import.meta.env.BASE_URL}img/pods-macro.jpg`, sub: 'Pod · Anchor · Base station' },
   { to: '/platform', label: 'Platform', img: `${import.meta.env.BASE_URL}img/huddle.jpg`, sub: 'Command center for coaches' },
   { to: '/why', label: 'Why PlayerStat', img: `${import.meta.env.BASE_URL}img/keeper.jpg`, sub: 'Sports tech for everyone' },
-  { to: '/contact', label: 'Contact', img: `${import.meta.env.BASE_URL}img/team.jpg`, sub: 'sales@playerstat.ai' },
+  { to: '/contact', label: 'Contact', img: `${import.meta.env.BASE_URL}img/team.jpg`, sub: 'analytics@playerstat.ai' },
 ]
 
 export const PILLARS = [

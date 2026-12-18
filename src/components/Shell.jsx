@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import Lenis from 'lenis'
 import { NAV } from '../data.js'
 import { Lines } from './ui.jsx'
@@ -35,19 +35,6 @@ export function Preloader({ done }) {
       <div className="bar" style={{ width: n + '%' }} />
     </motion.div>
   )
-}
-
-export function Cursor() {
-  const x = useMotionValue(-100), y = useMotionValue(-100)
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 }), sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 })
-  const [big, setBig] = useState(false)
-  useEffect(() => {
-    const m = (e) => { x.set(e.clientX); y.set(e.clientY) }
-    const over = (e) => setBig(!!e.target.closest('a,button,[data-hover],input,textarea,select,.alert-item,.pillar,.tab'))
-    window.addEventListener('mousemove', m); window.addEventListener('mouseover', over)
-    return () => { window.removeEventListener('mousemove', m); window.removeEventListener('mouseover', over) }
-  }, [])
-  return <motion.div className="cursor" style={{ x: sx, y: sy }} animate={{ scale: big ? 3.4 : 1 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }} />
 }
 
 export function Nav() {
@@ -135,11 +122,11 @@ export function Footer() {
           <p className="lead" style={{ fontSize: 17 }}>Non-intrusive player tracking with real-time AI insights. Built for every team — not just the elite.</p>
         </div>
         <div><div className="mono mute" style={{ marginBottom: 14 }}>Explore</div>{NAV.map((n) => <Link key={n.to} to={n.to}>{n.label}</Link>)}</div>
-        <div><div className="mono mute" style={{ marginBottom: 14 }}>Contact</div><a href="mailto:sales@playerstat.ai">sales@playerstat.ai</a><a href="tel:+91987654321">+91 987654321</a><a href="https://www.playerstat.ai">www.playerstat.ai</a></div>
+        <div><div className="mono mute" style={{ marginBottom: 14 }}>Contact</div><a href="mailto:analytics@playerstat.ai">analytics@playerstat.ai</a><a href="tel:+91987654321">+91 987654321</a><a href="https://www.playerstat.ai">www.playerstat.ai</a></div>
         <div><div className="mono mute" style={{ marginBottom: 14 }}>System</div><a>Player Module</a><a>Anchor</a><a>Base Station</a></div>
       </div>
       <div className="footer-word display">PlayerStat AI</div>
-      <div className="footer-bar mono mute"><span>© 2026 PlayerStat AI™</span><span>Data empowers coaches. Decisions define the game.</span></div>
+      <div className="footer-bar mono mute"><span>© 2026 PlayerStat AI™</span></div>
     </footer>
   )
 }

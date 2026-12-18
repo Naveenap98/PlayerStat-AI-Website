@@ -9,7 +9,7 @@ export default function Contact() {
   const submit = (e) => {
     e.preventDefault()
     const body = `Name: ${f.name}\nTeam: ${f.team}\nEmail: ${f.email}\n\n${f.msg}`
-    window.location.href = `mailto:sales@playerstat.ai?subject=${encodeURIComponent(f.topic)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:analytics@playerstat.ai?subject=${encodeURIComponent(f.topic)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
   return (
@@ -17,11 +17,11 @@ export default function Contact() {
       <div>
         <div className="mono eyebrow" style={{ marginBottom: 32 }}>Contact</div>
         <Lines className="display d-xl" lines={['Let’s talk', <span className="outline">football.</span>]} />
-        <div style={{ marginTop: '10vh' }}>
+        <div className="contact-mail">
           <div className="mono mute" style={{ marginBottom: 14 }}>Email</div>
-          <a className="mail-big" href="mailto:sales@playerstat.ai" data-hover>sales@<br />playerstat.ai</a>
+          <a className="mail-big" href="mailto:analytics@playerstat.ai" data-hover>analytics@<br />playerstat.ai</a>
         </div>
-        <div className="row gap wrapx" style={{ marginTop: '8vh', gap: 56 }}>
+        <div className="row gap wrapx contact-links">
           <div><div className="mono mute" style={{ marginBottom: 8 }}>Call</div><a href="tel:+91987654321" className="display d-sm" data-hover>+91 987654321</a></div>
           <div><div className="mono mute" style={{ marginBottom: 8 }}>Web</div><a href="https://www.playerstat.ai" className="display d-sm" data-hover>playerstat.ai</a></div>
         </div>

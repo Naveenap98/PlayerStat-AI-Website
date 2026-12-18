@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { useSmoothScroll, Preloader, Cursor, Nav, PageWipe, Footer, lenis } from './components/Shell.jsx'
+import { useSmoothScroll, Preloader, Nav, PageWipe, Footer, lenis } from './components/Shell.jsx'
 import Home from './pages/Home.jsx'
 import Technology from './pages/Technology.jsx'
 import Platform from './pages/Platform.jsx'
@@ -19,7 +19,6 @@ export default function App() {
   return (
     <>
       <div className="grain" />
-      <Cursor />
       <AnimatePresence>{loading && <Preloader key="pre" done={() => setLoading(false)} />}</AnimatePresence>
       <motion.div style={{ scaleX: sp, transformOrigin: '0 0', position: 'fixed', top: 0, left: 0, right: 0, height: 2, background: 'var(--blue)', zIndex: 120 }} />
       <Nav />

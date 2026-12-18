@@ -125,8 +125,8 @@ export default function Platform() {
 
       <Console />
 
-      <section style={{ padding: '18vh var(--pad) 10vh' }}>
-        <div className="row between wrapx" style={{ alignItems: 'flex-end', gap: 32, marginBottom: '8vh' }}>
+      <section className="plat-feat">
+        <div className="row between wrapx sec-head">
           <Lines className="display d-xl" lines={['Built for', <span className="blue">the touchline.</span>]} />
           <p className="lead">Simple enough for quick adoption. Powerful enough for the final whistle.</p>
         </div>
@@ -140,7 +140,7 @@ export default function Platform() {
         <div className="hr" />
       </section>
 
-      <section style={{ padding: '4vh var(--pad) 16vh', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 24 }} className="plat-split">
+      <section className="plat-split">
         <ParallaxImg src={`${import.meta.env.BASE_URL}img/coach-kids.jpg`} style={{ aspectRatio: '16/10', borderRadius: 24 }} focus="60% 50%" />
         <div className="glass" style={{ padding: 36, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <span className="pill info" style={{ alignSelf: 'flex-start' }}>Intuitive</span>

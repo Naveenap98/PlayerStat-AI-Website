@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Lines, Reveal, ParallaxImg, Magnetic, Marquee } from '../components/ui.jsx'
+import { Lines, Reveal, ParallaxImg, Magnetic } from '../components/ui.jsx'
 import { Pulse } from '../components/charts.jsx'
 
 function AnchorViz() {
@@ -54,7 +54,7 @@ export default function Technology() {
         <div style={{ gridColumn: '4 / 9' }}>
           <div className="mono eyebrow" style={{ marginBottom: 24 }}>Player module</div>
           <Lines className="display d-lg" lines={['Compact.', 'Worn.', <span className="blue">Forgotten.</span>]} />
-          <Reveal delay={0.2}><p className="lead" style={{ marginTop: 28 }}>Worn by athletes during sessions and matches, collecting physical metrics like heart rate and positioning.</p></Reveal>
+          <Reveal delay={0.2}><p className="lead" style={{ marginTop: 28 }}>Compact module, worn by athletes during sessions and matches that collects physical metrics like Heartrate and positioning.</p></Reveal>
           <div className="callouts">
             <Reveal className="callout"><b>Heart rate</b><span className="mono mute">Continuous capture</span></Reveal>
             <Reveal className="callout" delay={0.1}><b>Positioning</b><span className="mono mute">Anchor-referenced</span></Reveal>
@@ -67,7 +67,7 @@ export default function Technology() {
       </section>
 
       {/* How to use */}
-      <section className="wrap" style={{ paddingBottom: '14vh' }}>
+      <section className="wrap tech-how">
         <div className="glass" style={{ padding: 'clamp(28px,4vw,64px)', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '5vw', alignItems: 'center' }}>
           <div className="display d-md">How to <span className="serif blue">use</span></div>
           <p className="lead" style={{ maxWidth: 'none', fontSize: 'clamp(20px,2vw,30px)', color: '#fff' }}>Wear the Player module during your training sessions to collect data. We then use that data to predict fatigue levels during a live match.</p>
@@ -105,8 +105,8 @@ export default function Technology() {
       </section>
 
       {/* ML */}
-      <section style={{ padding: '16vh var(--pad)' }}>
-        <div className="row between wrapx" style={{ alignItems: 'flex-end', marginBottom: '8vh', gap: 32 }}>
+      <section className="sec-pad">
+        <div className="row between wrapx sec-head">
           <div><div className="mono eyebrow" style={{ marginBottom: 24 }}>Analysis of the data</div><Lines className="display d-xl" lines={['Intelligence,', <span className="outline">offline.</span>]} /></div>
         </div>
         <div className="ml3">
@@ -128,18 +128,16 @@ export default function Technology() {
         </div>
       </section>
 
-      <Marquee items={['Wear', 'Collect', 'Compile', 'Predict', 'Decide']} />
-
       {/* SETUP */}
-      <section className="light" style={{ padding: '16vh var(--pad)' }}>
+      <section className="light sec-pad">
         <div className="mono eyebrow" style={{ marginBottom: 24 }}>Easy deployment</div>
         <Lines className="display d-xl" lines={['Up and running', <span className="blue">in 3 steps.</span>]} />
-        <div className="setup3" style={{ marginTop: '10vh' }}>
+        <div className="setup3 sec-top">
           {[['Place anchors', 'Position the anchors around your pitch.'], ['Power the base', 'Switch on the base station — it works offline from the first minute.'], ['Wear the pods', 'Players wear their modules and the data starts flowing.']].map(([t, p], i) => (
             <Reveal key={t} delay={i * 0.12}><div className="mono blue">0{i + 1}</div><h3 className="display d-md" style={{ margin: '16px 0 12px' }}>{t}</h3><p className="lead">{p}</p></Reveal>
           ))}
         </div>
-        <div style={{ marginTop: '10vh', display: 'flex', justifyContent: 'center' }}><Magnetic to="/platform">See the platform</Magnetic></div>
+        <div className="sec-top center-row"><Magnetic to="/platform">See the platform</Magnetic></div>
       </section>
     </>
   )
